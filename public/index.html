@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>oh-mingle — anonymous chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">oh-mingle</div>
+    <div class="controls">
+      <label class="switch">
+        <input id="darkToggle" type="checkbox" />
+        <span class="slider"></span>
+      </label>
+      <span class="switch-label">Dark</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel setup">
+      <h2>Start chatting anonymously</h2>
+
+      <div class="row">
+        <label>Nickname (optional)</label>
+        <input id="username" maxlength="24" placeholder="auto-generated if empty" />
+      </div>
+
+      <div class="mode-card">
+        <h3>Random 1-on-1</h3>
+        <p>Get paired instantly with another anonymous user.</p>
+        <button id="btnRandom" class="btn">Find partner</button>
+        <button id="btnLeaveRandom" class="btn outline" disabled>Leave</button>
+      </div>
+
+      <div class="mode-card">
+        <h3>Rooms</h3>
+        <p>Join or create a topic room (e.g., <em>music</em>, <em>coding</em>).</p>
+        <div class="row">
+          <input id="roomName" placeholder="room name" maxlength="40" />
+          <button id="btnJoinRoom" class="btn">Join</button>
+          <button id="btnLeaveRoom" class="btn outline" disabled>Leave</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel chat hidden" id="chatPanel">
+      <div class="chat-header">
+        <div>
+          <div id="chatTitle" class="title">Chat</div>
+          <div id="chatSub" class="sub"></div>
+        </div>
+        <div class="actions">
+          <button id="btnBlock" class="btn danger" title="Block & disconnect (1-on-1)">Block</button>
+          <button id="btnReport" class="btn warn" title="Report peer">Report</button>
+          <button id="btnDownload" class="btn" title="Download chat">Download</button>
+          <label class="checkbox">
+            <input type="checkbox" id="autoDelete" checked />
+            <span>Delete on exit</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="typing" class="typing"></div>
+
+      <form id="composer" autocomplete="off">
+        <input id="input" placeholder="Type a message…" maxlength="2000" />
+        <button class="btn" id="sendBtn" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <small>Anonymous. Ephemeral. Be kind. 🚀</small>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

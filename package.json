@@ -1,0 +1,14 @@
+{
+  "name": "oh-mingle",
+  "version": "1.0.0",
+  "description": "Anonymous chat (1-on-1 + rooms) with moderation, ephemeral sessions, and nice UI.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
